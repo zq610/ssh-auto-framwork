@@ -1,0 +1,6 @@
+command,expect,description
+cat ~/pycharm_test.txt,hello from wsl,读取测试文件
+ls -l ~,pycharm_test.txt,验证文件存在
+df -h | grep /dev/sdb,/dev/sdb,检查外挂存储
+free -m | grep Mem,Mem,查看内存使用
+whoami,zq159,确认当前用户

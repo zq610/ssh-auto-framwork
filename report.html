@@ -1,0 +1,78 @@
+
+       <!DOCTYPE html>
+       <html>
+       <head>
+           <meta charset="UTF-8">
+           <title>SSH 自动化测试报告</title>
+           <style>
+               body { font-family: Arial, sans-serif; margin: 30px; }
+               h1 { color: #333; }
+               .summary { background: #f5f5f5; padding: 20px; border-radius: 5px; margin-bottom: 30px; }
+               .pass { color: green; font-weight: bold; }
+               .fail { color: red; font-weight: bold; }
+               .error { color: orange; font-weight: bold; }
+               table { border-collapse: collapse; width: 100%; }
+               th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+               th { background-color: #4CAF50; color: white; }
+               tr:nth-child(even) { background-color: #f9f9f9; }
+           </style>
+       </head>
+       <body>
+           <h1>🔧 SSH 自动化测试报告</h1>
+           <div class="summary">
+               <h2>📊 测试汇总</h2>
+               <p>执行时间: 2026-02-13 19:52:54</p>
+               <p>✅ 通过: 4  |  ❌ 失败: 0  |  ⚠️ 错误: 0</p>
+               <p>📈 通过率: <span class="pass">80.0%</span></p>
+           </div>
+
+           <h2>📋 详细结果</h2>
+           <table>
+               <tr>
+                   <th>指令</th>
+                   <th>预期</th>
+                   <th>实际结果</th>
+                   <th>状态</th>
+               </tr>
+       
+               <tr>
+                   <td>cat ~/pycharm_test.txt</td>
+                   <td>hello from wsl</td>
+                   <td>hello from wsl, pycharm</td>
+                   <td class="pass">Pass</td>
+               </tr>
+           
+               <tr>
+                   <td>ls -l ~</td>
+                   <td>pycharm_test.txt</td>
+                   <td>total 12
+drwxr-xr-x 2 zq159 zq159 4096 Jan 22 12:59 my_docker_image
+drwxr-xr-x 2 zq159 zq159 4096 Ja</td>
+                   <td class="pass">Pass</td>
+               </tr>
+           
+               <tr>
+                   <td>df -h | grep /dev/sdb</td>
+                   <td>/dev/sdb</td>
+                   <td></td>
+                   <td class="fail">FAIL</td>
+               </tr>
+           
+               <tr>
+                   <td>free -m | grep Mem</td>
+                   <td>Mem</td>
+                   <td>Mem:           15910         606       14997           3         512       15303</td>
+                   <td class="pass">Pass</td>
+               </tr>
+           
+               <tr>
+                   <td>whoami</td>
+                   <td>zq159</td>
+                   <td>zq159</td>
+                   <td class="pass">Pass</td>
+               </tr>
+           
+           </table>
+       </body>
+       </html>
+       
